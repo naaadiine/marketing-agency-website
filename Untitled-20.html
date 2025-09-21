@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProductMarketing Co.</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Global Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #ff6b35;
+        --secondary: #000000;
+        --accent: #ec1212;
+        --dark: #d17931;
+        --light: #f8f9fa;
+        --transition: all 0.3s ease;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background-color: var(--light);
+        padding-top: 80px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin-bottom: 1rem;
+        line-height: 1.2;
+      }
+
+      p {
+        margin-bottom: 1.5rem;
+      }
+
+      .btn {
+        display: inline-block;
+        background: var(--primary);
+        color: white;
+        padding: 12px 28px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        border: 2px solid var(--primary);
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: transparent;
+        color: var(--primary);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(58, 86, 212, 0.2);
+      }
+
+      .btn-secondary {
+        background: var(--secondary);
+        border-color: var(--secondary);
+      }
+
+      .btn-secondary:hover {
+        color: var(--secondary);
+        box-shadow: 0 10px 20px rgba(255, 107, 53, 0.2);
+      }
+
+      /* Header Styles */
+      .main-header {
+        background-color: rgba(255, 255, 255, 0.95);
+        color: var(--dark);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        left: 0;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+      }
+
+      .main-header.scrolled {
+        padding: 0.7rem 2rem;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        transition: var(--transition);
+      }
+
+      .logo-text {
+        font-weight: 700;
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Navigation Styles */
+      .navigation {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .navigation a {
+        color: var(--dark);
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        border-radius: 30px;
+        transition: var(--transition);
+        font-weight: 500;
+        position: relative;
+      }
+
+      .navigation a:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background: var(--primary);
+        transition: var(--transition);
+      }
+
+      .navigation a:hover {
+        color: var(--primary);
+      }
+
+      .navigation a:hover:after {
+        width: 80%;
+        left: 10%;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(
+            135deg,
+            rgba(202, 62, 38, 0.9),
+            rgba(182, 147, 50, 0.8)
+          ),
+          url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1315&q=80");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        padding: 100px 0;
+        border-radius: 20px;
+        margin: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        animation: fadeInDown 1s ease;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 2.5rem;
+        animation: fadeInUp 1s ease;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        animation: fadeIn 1.5s ease;
+      }
+
+      /* Info Section */
+      .info {
+        display: flex;
+        gap: 30px;
+        margin: 60px 0;
+        flex-wrap: wrap;
+      }
+
+      .info-box {
+        flex: 1;
+        min-width: 300px;
+        padding: 40px 30px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: var(--transition);
+        text-align: center;
+        border-top: 5px solid var(--primary);
+      }
+
+      .info-box:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      }
+
+      .info-box i {
+        font-size: 3rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      .info-box h3 {
+        color: var(--dark);
+        font-size: 1.5rem;
+      }
+
+      /* Services Section */
+      .services {
+        background: linear-gradient(to bottom, #f8f9fa, white);
+        padding: 80px 0;
+        text-align: center;
+      }
+
+      .services h2 {
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: var(--dark);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .service-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: var(--transition);
+      }
+
+      .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      }
+
+      .service-card i {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      /* Contact Section */
+      .contact {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+        border-radius: 20px;
+        margin: 20px;
+      }
+
+      .contact h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .contact p {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto 2.5rem;
+      }
+
+      .contact-info {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .contact-item i {
+        font-size: 1.5rem;
+      }
+
+      /* Footer */
+      .main-footer {
+        background: var(--dark);
+        color: white;
+        padding: 40px 0 20px;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-logo {
+        flex: 1;
+        min-width: 250px;
+        text-align: left;
+      }
+
+      .footer-links {
+        flex: 1;
+        min-width: 250px;
+        text-align: left;
+      }
+
+      .footer-links h4 {
+        margin-bottom: 20px;
+        color: var(--accent);
+      }
+
+      .footer-links ul {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: white;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+        padding-left: 5px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin: 30px 0;
+      }
+
+      .social-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border-radius: 50%;
+        transition: var(--transition);
+      }
+
+      .social-links a:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* Form Styles */
+      .form-section {
+        background: white;
+        padding: 60px 0;
+        margin: 20px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .form-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .form-header h2 {
+        font-size: 2.5rem;
+        color: var(--dark);
+        margin-bottom: 15px;
+      }
+
+      .form-header p {
+        color: #6c757d;
+        font-size: 1.1rem;
+      }
+
+      .product-form {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e1e5eb;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: var(--transition);
+        font-family: inherit;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+      }
+
+      textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .form-btn {
+        display: block;
+        width: 100%;
+        background: var(--primary);
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-top: 20px;
+      }
+
+      .form-btn:hover {
+        background: var(--secondary);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .required {
+        color: #e74c3c;
+      }
+
+      .success-message {
+        display: none;
+        background: #2ecc71;
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.1rem;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .navigation {
+          display: none;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .contact-info {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .footer-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .footer-logo,
+        .footer-links {
+          text-align: center;
+        }
+
+        .form-header h2 {
+          font-size: 2rem;
+        }
+      }
+
+      /* Mobile Menu Button */
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--dark);
+        cursor: pointer;
+      }
+
+      /* Interactive Elements */
+      .stat {
+        text-align: center;
+        padding: 20px;
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        font-size: 1.1rem;
+        color: var(--dark);
+      }
+
+      .stats-container {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin: 60px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="main-header">
+      <div class="logo">
+        <img
+          src="https://media.licdn.com/dms/image/v2/D4E0BAQFAHuRl7jiT_A/company-logo_200_200/company-logo_200_200/0/1736506469619?e=1761177600&v=beta&t=5wG4mASysyX8BsS-TVCP_60ljNbkLeaM8rcz0vB7xYY"
+          alt="MediaOn"
+        />
+        <div class="logo-text">MediaOn</div>
+      </div>
+
+      <nav class="navigation">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Product</a>
+        <a href="#">Contact</a>
+      </nav>
+
+      <button class="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Transform Your Product Into A Success Story</h1>
+          <p>
+            We help innovative products find their audience and dominate the
+            market with strategic marketing solutions
+          </p>
+          <div class="hero-buttons">
+            <a href="#" class="btn">Get Started</a>
+            <a href="#" class="btn btn-secondary">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Stats Section -->
+      <div class="stats-container">
+        <div class="stat">
+          <div class="stat-number" data-target="57">0</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number" data-target="58">0</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number" data-target="98">0</div>
+          <div class="stat-label">Success Rate (%)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number" data-target="7">0</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+      </div>
+
+      <!-- Info Section -->
+      <section class="info">
+        <div class="info-box">
+          <i class="fas fa-lightbulb"></i>
+          <h3>How It Works</h3>
+          <p>
+            Share your product details with us, and our team will reach out to
+            discuss marketing strategies tailored to your needs.
+          </p>
+          <a href="#" class="btn">Learn More</a>
+        </div>
+
+        <div class="info-box">
+          <i class="fas fa-clipboard-list"></i>
+          <h3>What We Need</h3>
+          <p>
+            Tell us about your product type, its uses, target audience, and your
+            goals. We'll handle the rest!
+          </p>
+          <a href="#" class="btn">Get Started</a>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section class="services">
+        <h2>Our Marketing Services</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Market Research</h3>
+            <p>
+              Comprehensive analysis to understand your audience and
+              competition.
+            </p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-bullhorn"></i>
+            <h3>Digital Advertising</h3>
+            <p>
+              Targeted campaigns across multiple platforms to maximize reach.
+            </p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-users"></i>
+            <h3>Social Media Management</h3>
+            <p>Engaging content and community building to grow your brand.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact">
+      <div class="container">
+        <h2>Ready to get started?</h2>
+        <p>
+          Contact us today to discuss how we can help your product succeed in
+          the market
+        </p>
+        <a href="#" class="btn btn-secondary">Contact Us Now</a>
+
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>info@mediaon.ma</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span>+212 711282786</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Béni Mellal, Morocco</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Form Section -->
+    <section class="form-section">
+      <div class="form-header">
+        <h2><i class="fas fa-product-hunt"></i>Product Submission Form</h2>
+        <p>Tell us about your product and we'll get back to you soon</p>
+      </div>
+
+      <div class="product-form">
+        <div class="success-message" id="successMessage">
+          <i class="fas fa-check-circle"></i> Thank you! Your product
+          information has been submitted successfully.
+        </div>
+
+        <form id="productForm">
+          <div class="form-group">
+            <label for="name">Your Name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="name"
+              class="form-control"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email"
+              >Email Address <span class="required">*</span></label
+            >
+            <input
+              type="email"
+              id="email"
+              class="form-control"
+              placeholder="Enter your email address"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input
+              type="text"
+              id="company"
+              class="form-control"
+              placeholder="Enter your company name (optional)"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="productName"
+              >Product Name <span class="required">*</span></label
+            >
+            <input
+              type="text"
+              id="productName"
+              class="form-control"
+              placeholder="What's your product called?"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="productType"
+              >Product Type <span class="required">*</span></label
+            >
+            <select id="productType" class="form-control" required>
+              <option value="" disabled selected>Select a category</option>
+              <option value="tech">Technology & Electronics</option>
+              <option value="software">Software & App</option>
+              <option value="food">Food & Beverage</option>
+              <option value="fashion">Fashion & Accessories</option>
+              <option value="home">Home & Garden</option>
+              <option value="health">Health & Beauty</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="description"
+              >Product Description <span class="required">*</span></label
+            >
+            <textarea
+              id="description"
+              class="form-control"
+              placeholder="Describe your product, its features, and target audience..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="goals">Marketing Goals</label>
+            <textarea
+              id="goals"
+              class="form-control"
+              placeholder="What are your marketing objectives? (e.g., brand awareness, sales increase, etc.)"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="form-btn">
+            Submit Product Information
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-logo">
+            <div class="logo">
+              <img
+                src="https://media.licdn.com/dms/image/v2/D4E0BAQFAHuRl7jiT_A/company-logo_200_200/company-logo_200_200/0/1736506469619?e=1761177600&v=beta&t=5wG4mASysyX8BsS-TVCP_60ljNbkLeaM8rcz0vB7xYY"
+                alt="MediaOn"
+                width="50"
+              />
+              <div class="logo-text">MediaOn</div>
+            </div>
+            <p>
+              We help great products find their audience and succeed in the
+              market.
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Services</a></li>
+              <li><a href="#">Product</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#">Market Research</a></li>
+              <li><a href="#">Digital Marketing</a></li>
+              <li><a href="#">Social Media Management</a></li>
+              <li><a href="#">Content Strategy</a></li>
+              <li><a href="#">Brand Development</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="https://www.facebook.com/Mediaon.ma?_rdc=1&_rdr#"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.instagram.com/mediaon_ma/"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+
+        <div class="copyright"></div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Stats counter animation
+        const statElements = document.querySelectorAll(".stat-number");
+        const speed = 200;
+
+        statElements.forEach((statElement) => {
+          const target = parseInt(statElement.getAttribute("data-target"));
+          let count = 0;
+          const increment = Math.ceil(target / speed);
+
+          function updateCount() {
+            if (count < target) {
+              count += increment;
+              if (count > target) count = target;
+              statElement.textContent = count;
+              setTimeout(updateCount, 1);
+            }
+          }
+
+          updateCount();
+        });
+
+        // Header scroll effect
+        const header = document.querySelector(".main-header");
+        window.addEventListener("scroll", function () {
+          if (window.scrollY > 50) {
+            header.classList.add("scrolled");
+          } else {
+            header.classList.remove("scrolled");
+          }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
+        const navigation = document.querySelector(".navigation");
+
+        mobileMenuBtn.addEventListener("click", function () {
+          navigation.style.display =
+            navigation.style.display === "flex" ? "none" : "flex";
+        });
+
+        // Form submission
+        document
+          .getElementById("productForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Simple form validation
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const productName = document.getElementById("productName").value;
+            const productType = document.getElementById("productType").value;
+            const description = document.getElementById("description").value;
+
+            if (
+              !name ||
+              !email ||
+              !productName ||
+              !productType ||
+              !description
+            ) {
+              alert("Please fill in all required fields");
+              return;
+            }
+
+            // Email validation
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+              alert("Please enter a valid email address");
+              return;
+            } else {
+              alert(
+                "Hello, " +
+                  name +
+                  "We got your submission and we will be in touch soon enough, Meanwhile Have A Good Day!"
+              );
+            }
+
+            // Show success message
+            document.getElementById("successMessage").style.display = "block";
+
+            // Scroll to the success message
+            document
+              .getElementById("successMessage")
+              .scrollIntoView({ behavior: "smooth" });
+
+            // Reset the form after a delay
+            setTimeout(function () {
+              document.getElementById("productForm").reset();
+              document.getElementById("successMessage").style.display = "none";
+            }, 5000);
+          });
+      });
+    </script>
+  </body>
+</html>
